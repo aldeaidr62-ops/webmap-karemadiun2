@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perubahan Lahan Kare</title>
+<meta name="description" content="Peta tutupan lahan Kare 2016, 2026 dan prediksi 2046, beserta perubahannya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="peta" id="peta">
+    <div id="m1"></div>
+    <div id="m2"></div>
+    <div class="garis" id="garis"><div class="pegang" id="pegang" role="slider" tabindex="0" aria-label="Geser pembatas perbandingan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">⇔</div></div>
+    <div class="label-thn" id="lblKiri"></div>
+    <div class="label-thn" id="lblKanan"></div>
+    <div class="catatan" id="catatan">Basemap tidak dapat dimuat di tampilan ini. Peta tutupan lahan tetap tampil; basemap akan aktif saat halaman di-hosting, misalnya di Github Pages. <button class="tutup" id="tutup" aria-label="Tutup catatan">×</button></div>
+  </div>
+ 
+  <aside>
+    <h1>Lahan terbangun di Kare bertambah 33% hingga 2046</h1>
+    <p class="lead" id="lead">Memuat data…</p>
+    <div class="angka" id="angka"></div>
+ 
+    <div class="tabs" role="group" aria-label="Mode peta">
+      <button id="tTahun" aria-pressed="true">Per tahun</button>
+      <button id="tBanding" aria-pressed="false">Bandingkan</button>
+      <button id="tUbah" aria-pressed="false">Perubahan</button>
+    </div>
+ 
+    <div class="panel" id="pTahun">
+      <div class="seg" id="segTahun"></div>
+      <div class="baris">
+        <button class="ikon" id="putar" aria-label="Putar animasi">▶ Putar</button>
+        <label for="opa">Transparansi</label><input type="range" id="opa" min="0.2" max="1" step="0.05" value="0.9">
+      </div>
+    </div>
+ 
+    <div class="panel" id="pBanding" hidden>
+      <div class="baris" style="margin-top:0">
+        <label for="kiri">Kiri</label><select id="kiri"></select>
+        <label for="kanan">Kanan</label><select id="kanan"></select>
+      </div>
+      <p class="ket">Geser tombol putih di tengah peta untuk membandingkan kedua tahun.</p>
+    </div>
+ 
+    <div class="panel" id="pUbah" hidden>
+      <div class="seg" id="segUbah"></div>
+      <p class="ket" id="ketUbah"></p>
+    </div>
+ 
+    <div class="baris basemap">
+      <label for="base">Peta dasar</label>
+      <select id="base">
+        <option value="polos">Polos</option>
+        <option value="terang" selected>Peta jalan (Esri)</option>
+        <option value="satelit">Citra satelit (Esri)</option>
+      </select>
+    </div>
+ 
+    <div id="info">Klik peta untuk melihat tutupan lahan di titik itu pada setiap tahun.</div>
+ 
+    <h2 id="judulLuas">Luas per kelas (ha)</h2>
+    <table class="legenda" id="tabel"></table>
+ 
+    <h2>Pertanian menyusut, lahan terbangun meluas</h2>
+    <div class="fig"><svg id="grafik" role="img" aria-label="Grafik luas pertanian dan lahan terbangun 2016, 2026, 2046"></svg></div>
+    <p class="ket">Garis putus-putus: hasil prediksi.</p>
+ 
+    <h2 id="judulMatriks">Matriks perubahan</h2>
+    <div style="overflow-x:auto"><table class="legenda" id="matriks"></table></div>
+    <p class="ket">Baris = kelas awal, kolom = kelas akhir, dalam hektare. Sel berwarna adalah lahan yang berubah.</p>
+ 
+    <footer>Data: tutupan lahan Kare 2016 dan 2026, prediksi 2046 dengan model CA-Markov (raster 30 m, UTM 49S). Luas dihitung dari jumlah piksel raster. Peta dasar © Esri dan kontributornya (HERE, Garmin, OpenStreetMap); citra © Esri, Maxar.</footer>
+  </aside>
+</div>
+ 
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
